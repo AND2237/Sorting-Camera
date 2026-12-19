@@ -63,7 +63,7 @@ private slots:
     void frameStatsNeverChangeTheSessionOutcome();
 };
 
-void TestSessionState::stateNamesMatchMasterPrompt()
+void TestSessionState::stateNamesMatchContract()
 {
     // The eight session-state tokens are part of the UI contract.
     const char *expected[] = {"discovering", "connecting", "authenticated", "streaming",
