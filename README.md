@@ -118,7 +118,7 @@ firmware/    ESP-IDF project (esp32_cam_stream)
 desktop/     Qt 6.11 application (scamcore library + Quick UI)
 tests/       16 Qt Test suites, registered with CTest
 docs/        architecture, protocol, benchmarks, security, deployment, licensing,
-             testing, decisions/ (ADRs), audits/
+             testing, decisions/ (ADRs)
 tools/       fake camera, contract smoke, benchmark helpers
 scripts/     env.ps1, idf-env.ps1, ci.ps1, package-release.ps1, install-idf.ps1
 benchmarks/  benchmark harnesses and raw JSON results

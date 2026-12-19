@@ -22,7 +22,7 @@ class MjpegClient : public QObject
     // deliberately cleared between attempts so the UI does not show a stale
     // fault under the reconnect counter; this is the record that does not get
     // erased, so a failure reason is never hidden just because it is being
-    // retried (AGENTS.md: every failure is counted, never hidden).
+    // retried (every failure is counted and exposed through diagnostics).
     Q_PROPERTY(QString lastErrorString READ lastErrorString NOTIFY lastErrorStringChanged)
     Q_PROPERTY(bool reconnecting READ isReconnecting NOTIFY reconnectingChanged)
     Q_PROPERTY(bool connecting READ isConnecting NOTIFY connectingChanged)
