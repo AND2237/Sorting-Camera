@@ -741,19 +741,36 @@ esp_err_t camera_apply_config(framesize_t fs, int quality, int xclk_mhz,
                               fb_count == prev_fb && grab == prev_grab &&
                               fb_location == prev_loc && quality != prev_quality;
     if (only_quality) {
-        sensor_t *sensor = esp_camera_sensor_get();
+        // The test above ran without the lock, so it is only a hint: the driver
+        // can be torn down (camera_recover(), which frees the sensor object
+        // esp_camera_sensor_get() points into) or a teardown can be draining
+        // between that test and here. Decide again under s_cam_mutex, and keep
+        // the sensor write, the requested/effective state and the NVS record in
+        // one critical section, the way the guard and the /sensor endpoint
+        // already serialise their SCCB writes (FW-12). The mutex is not
+        // recursive: it is released on every path before the full path takes it.
+        xSemaphoreTake(s_cam_mutex, portMAX_DELAY);
+        sensor_t *sensor = (s_driver_up && !s_gate_closed) ? esp_camera_sensor_get() : NULL;
         if (sensor && sensor->set_quality) {
-            sensor->set_quality(sensor, quality);
-            // s_quality and the guard are read by consumers returning frames,
-            // so they change under the same mutex they read it with.
-            xSemaphoreTake(s_cam_mutex, portMAX_DELAY);
-            s_quality = quality;
-            camera_guard_reset();
-            xSemaphoreGive(s_cam_mutex);
-            ESP_LOGI(TAG, "camera quality set to %d (no reinit)", quality);
-            camera_cfg_save();
-            return ESP_OK;
+            if (sensor->set_quality(sensor, quality) == 0) {
+                s_quality = quality;
+                camera_guard_reset();
+                camera_cfg_save();
+                xSemaphoreGive(s_cam_mutex);
+                ESP_LOGI(TAG, "camera quality set to %d (no reinit)", quality);
+                return ESP_OK;
+            }
+            // A refused write leaves the driver's own bookkeeping (the cached
+            // quality and, if the bank select failed, its register-bank cache)
+            // out of step with the chip. Commit nothing here and let the full
+            // path below restart the camera, which re-detects and resets the
+            // sensor and so brings both back in step; it also keeps that path's
+            // rollback if the restart fails.
+            ESP_LOGW(TAG, "sensor refused quality %d, applying it with a camera restart", quality);
         }
+        // Not possible in place (driver down, a teardown running, no
+        // set_quality, or the write was refused): the full path below applies it.
+        xSemaphoreGive(s_cam_mutex);
     }
 
     xSemaphoreTake(s_cam_mutex, portMAX_DELAY);
