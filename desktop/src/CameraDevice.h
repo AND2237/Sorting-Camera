@@ -14,7 +14,7 @@ class SessionState;
 class SnapshotWriter;
 class StreamStats;
 
-// Master Prompt 27. One camera, and everything that belongs to it: its
+// One camera and all resources associated with it: its
 // control channel, its stream, the latest frame, its metrics, its recording
 // and its session state.
 //

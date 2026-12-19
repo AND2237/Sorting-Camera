@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import QtQuick.Controls
 
-// Master Prompt 25 asks for a modern industrial visual language, clean
+// The interface uses a modern industrial visual language, clean
 // typography, clear hierarchy, polished spacing, and dark/light theme
 // readiness. All of that needs one place that owns the design tokens, because
 // scattered literals are exactly what makes an application impossible to

@@ -2,7 +2,7 @@
 
 _Status: targets fixed, and measured — the results live in `docs/benchmark-results.md` (Phase 3 transport selection, Phase 4 configuration envelope, Phase 5 tuning ladder) with raw JSON under `benchmarks/results/`. Everything below this line is a **target**, not a measurement; do not quote it as an achieved number._
 
-## Targets (from Master Prompt §1, §34)
+## Performance targets
 
 - Minimum acceptable sustained: **15 FPS**
 - Preferred: **20 FPS+** when hardware permits

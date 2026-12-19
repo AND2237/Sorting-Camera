@@ -41,12 +41,12 @@ MinGW 13.1.0 install, and Qt's own llvmpipe attribution page).
 - [x] **Qt module licenses confirmed** — the installed Qt ships SBOMs: each of
   `qtbase`, `qtdeclarative`, `qtsvg` (the sources of the shipped DLLs) lists
   its packages as `LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only
-  OR GPL-3.0-only` (`C:\Qt\6.11.2\mingw_64\sbom\*.spdx.json`), and the
-  installer recorded `License type [Opensource]` (`C:\Qt\licenseInfo.txt`).
+  OR GPL-3.0-only` (`the installed Qt package SBOM files`), and the
+  installer recorded `License type [Opensource]` (`the Qt installer license metadata`).
   No module mkspecs carry a license field — the SBOMs are the source of
   truth here.
 - [x] **ESP-IDF + esp32-camera LICENSE texts confirmed after clone** —
-  `C:\Users\Alireza\esp\esp-idf\LICENSE` and
+  `%IDF_PATH%\LICENSE` and
   `firmware\esp32_cam_stream\managed_components\espressif__esp32-camera\LICENSE`,
   both the Apache License 2.0 text.
 - [x] **QML/JS/font assets listed** — none: `desktop\qml\` holds only

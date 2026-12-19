@@ -4,12 +4,12 @@ _Written 2026-10-05 from the firmware sources, the ESP-IDF v5.5.4 / esp32-camera
 this repository's own benchmark record. **Nothing in this file was run on hardware.** Every number is
 tagged **[measured]** (read from `docs/benchmark-results.md` or `benchmarks/results/`),
 **[derived]** (arithmetic on measured numbers) or **[hypothesis]** (to be confirmed by a step below).
-Per `AGENTS.md`: every change below goes baseline -> change -> measured result -> ADR, and anything
+Per the project engineering rules: every change below goes baseline -> change -> measured result -> ADR, and anything
 that does not win on a real metric is reverted._
 
 ## 1. Goal and acceptance
 
-Priority order (`AGENTS.md`): image quality > sustained fps (floor 15, preferred 20+) > latency.
+Priority order (the project engineering rules): image quality > sustained fps (floor 15, preferred 20+) > latency.
 Example target from the owner: 1600x1200 at 15 fps.
 
 A profile is accepted only if, on the fixed test scene of phase 0, over a 20-minute run:
@@ -150,7 +150,7 @@ rate varies with interference and the per-second p5 matters more than the mean.
 
 ### Phase 0. Preparation (one hour, once)
 
-0.1 Work in the working tree; commit only when asked (`AGENTS.md`). Keep `sdkconfig` out of git (it is
+0.1 Work in the working tree; commit only when asked (the project engineering rules). Keep `sdkconfig` out of git (it is
 ignored); each variant below uses its own build directory and its own `sdkconfig`.
 
 0.2 **Fixed test scene.** A printed page of small text plus a photo, on a stand at a fixed distance,
@@ -342,7 +342,7 @@ decode p95 is under half the frame interval at the chosen profile.
 6.2 **On the HMI hardware itself** (not the PC): run the Qt app against the camera at the chosen
 profile for 10 minutes; record CPU, decoded fps, dropped frames. Software JPEG decode of large frames
 on a small embedded CPU is a likely limit; if it fails, lower the profile for the HMI, not the camera.
-6.3 Frames: latest-frame-wins, bounded buffers, every drop counted (`AGENTS.md`); verify the counters
+6.3 Frames: latest-frame-wins, bounded buffers, every drop counted (the project engineering rules); verify the counters
 show zero silent drops at the chosen profile.
 
 ### Phase 7. Acceptance and records

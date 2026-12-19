@@ -3,7 +3,7 @@
 #include <QObject>
 #include <QString>
 
-// Master Prompt 37. User preferences are one of four configuration layers and
+// User preferences are one of four configuration layers and
 // are kept apart from build-time config, firmware runtime config and desktop
 // runtime config. Everything here is a choice the user made, persisted to
 // QSettings; nothing here is a credential - passwords live in CredentialStore

@@ -1,4 +1,4 @@
-// Master prompt section 33 asks for metric calculations, and the audit's
+// Metric calculations feed the diagnostics overlay, benchmark JSON, and published frame-rate figures. The test coverage
 // section 14 listed the counters as the one functional area with no test at
 // all: AppMetrics feeds the diagnostics overlay, the benchmark JSON and every
 // published frame-rate figure, yet nothing pinned its arithmetic. These tests

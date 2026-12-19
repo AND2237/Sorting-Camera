@@ -71,7 +71,7 @@ void metrics_capture_failure(void)
 
 /*
  * The three counters below were each visible somewhere and exported nowhere.
- * AGENTS.md is explicit that every drop or loss is counted and never hidden:
+ * Every dropped or lost frame is counted and exposed through diagnostics:
  * a client that vanishes mid-frame takes a frame with it and leaves no trace,
  * a frame close enough to the budget to matter was only a line in the serial
  * log, and a served snapshot was indistinguishable from nothing at all.

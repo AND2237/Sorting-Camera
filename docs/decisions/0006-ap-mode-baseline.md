@@ -1,7 +1,7 @@
 # ADR-0006: AP-mode baseline (ESP32 softAP, PC connects directly)
 
 - **Status:** Accepted (2026-09-23, user-directed after live STA bring-up)
-- **Context:** The STA+router baseline reached working L3 during Phase 2 bring-up (status HTTP 200 on `10.176.39.170`, RSSI −20 dBm, 0 disconnects). The user then directed a topology change: the ESP32 itself becomes the access point and the PC connects to it directly. This **deviates from Master Prompt §5** (both devices on the same factory router) — deviation approved by the user on 2026-09-23. Supersedes ADR-0001.
+- **Context:** The STA+router baseline reached working L3 during Phase 2 bring-up (status HTTP 200 on `10.176.39.170`, RSSI −20 dBm, 0 disconnects). The user then directed a topology change: the ESP32 itself becomes the access point and the PC connects to it directly. This **deviates from the initial network-topology requirement** (both devices on the same factory router); the change was approved by the project owner on 2026-09-23. Supersedes ADR-0001.
 - **Decision:** ESP32 runs **softAP only** (no AP+STA coexistence for now):
   - SSID `ESP32-CAM`, WPA2-PSK, password provisioned via git-ignored `config_secrets.h` (`AP_SSID`/`AP_PASSWORD`), never logged
   - Fixed camera IP **`192.168.4.1`** (IDF softAP default); built-in DHCP server assigns the PC automatically

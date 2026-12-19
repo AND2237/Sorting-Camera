@@ -197,7 +197,7 @@ void SessionState::recompute()
     if (out == m_outcome) {
         return;
     }
-    // One line per change only, never per poll: Master Prompt 38 forbids
+    // Emit one line per state change, never once per poll, to avoid log flooding.
     // flooding the log from a path that runs several times a second.
     if (m_outcome.state != out.state) {
         qDebug().noquote() << "[session]" << kStateNames[m_outcome.state] << "->"

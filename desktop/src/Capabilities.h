@@ -4,7 +4,7 @@
 #include <QStringList>
 #include <QVariantList>
 
-// Master Prompt §28 (gap G-1): the final HMI hardware is unknown, so the app
+// The final HMI hardware is unknown, so the app
 // determines the system's capabilities at startup instead of assuming a dev
 // machine. Detection and reporting only - §28's "use capability-based
 // behavior" is deliberately *not* done here: nothing in the app may branch on

@@ -9,7 +9,7 @@
 
 class QFile;
 
-// Master Prompt 21. Receives original JPEG bytes and stores them without
+// Receives original JPEG bytes and stores them without
 // re-encoding; the payload must be recoverable byte-for-byte.
 //
 // Layout of a .scamrec file:

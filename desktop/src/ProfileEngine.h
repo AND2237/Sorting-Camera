@@ -4,7 +4,7 @@
 #include <QString>
 #include <QStringList>
 
-// Master Prompt 12, adaptive performance profiles, and section 26's "adaptive
+// Adaptive performance profiles use measured operating points and explicit thresholds.
 // quality / profile mode".
 //
 // Every number in the ladder below was measured on this hardware and is cited

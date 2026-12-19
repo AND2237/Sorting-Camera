@@ -6,7 +6,7 @@ class FrameBus;
 class MjpegClient;
 class QTimer;
 
-// Master Prompt 26 asks for bitrate and latency on screen. AppMetrics holds
+// Live bitrate and latency are derived from the frame bus and transport counters. AppMetrics holds
 // accumulators for the bench harness, not live rates, so this derives the two
 // numbers a viewer needs from what the bus and the client already track.
 //

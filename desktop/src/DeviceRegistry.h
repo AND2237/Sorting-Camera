@@ -9,7 +9,7 @@
 class CameraDevice;
 class DiscoveryService;
 
-// Master Prompt 27, "future multi-device architectural support". The registry
+// Supports future multi-device deployments. The registry
 // is the only place that knows how many cameras exist. It hands out one
 // CameraDevice per camera and tracks which one is active; it deliberately holds
 // no transport, no decoder and no view, so adding a second window means asking

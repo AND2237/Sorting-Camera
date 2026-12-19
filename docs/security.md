@@ -2,7 +2,7 @@
 
 _Status: implemented in Phase 6; automated coverage as listed under Verification; Phase 8 live verification outstanding._
 
-## Scope (Master Prompt §19)
+## Scope
 
 - Control/API authentication: **required**.
 - Video stream encryption: **not** in scope (trusted internal factory LAN). No TLS on ESP32 unless a later measured cost/benefit review justifies it.

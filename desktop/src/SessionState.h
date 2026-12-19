@@ -9,7 +9,7 @@ class DeviceStatus;
 class DiscoveryService;
 class MjpegClient;
 
-// Master Prompt 24. One explicit session state derived from three independent
+// One explicit session state derived from three independent
 // observers (discovery, control plane, video transport), so the UI reads a
 // single token instead of inferring meaning from a pile of booleans.
 

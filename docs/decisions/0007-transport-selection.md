@@ -45,7 +45,7 @@ must be root-caused (`esp_reset_reason()` + serial) before the 1 h soak gate.
 ## Consequences
 
 - Qt app gains a TCP framed client next to its existing HTTP MJPEG client
-  (receive/assemble off the GUI thread, per AGENTS.md); HTTP remains as fallback.
+  (receive/assemble off the GUI thread, per the documented threading requirements); HTTP remains as fallback.
 - `docs/protocol.md` status updated: TCP/UDP framing is normative, not draft.
 - UDP implementation + START/keep-alive channel remains available (also used for
   RTT clock sync in the benchmark harness).

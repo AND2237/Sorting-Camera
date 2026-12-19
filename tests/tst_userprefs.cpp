@@ -1,4 +1,4 @@
-// User preferences are the layer Master Prompt 37 requires to stay separate
+// User preferences are kept separate from build-time, firmware, and desktop runtime configuration
 // from build-time, firmware and desktop runtime configuration, so the test
 // pins both the defaults and the round-trip. QSettings is redirected into a
 // temporary directory first: this test must never touch the settings the real

@@ -104,8 +104,7 @@ Cross-checks that could have contradicted this and did not:
 
 ## Related
 
-- **A0 / FW-3** — `docs/audits/GEMINI_PHASE6_AUDIT_2026-09-29.md` (frozen; its conclusion
-  that the value was retained is correct, its reasoning and P1 severity are not)
+- **A0 / FW-3** — initial configuration review; the conclusion that the value was retained is correct, while the configuration analysis above records the verified mechanism.
 - **ADR-0005** — ESP-IDF version pin; component updates are likewise deliberately frozen
 - **INV-4** — XCLK 28/30 MHz investigation, the neighbouring unmeasured clock
 - `docs/benchmark-results.md`, `docs/performance.md` — unchanged by this decision

@@ -9,7 +9,7 @@
 | Item | Value |
 |---|---|
 | Toolchain install date | 2026-09-23 |
-| Clone location | `C:\Users\Alireza\esp\esp-idf` |
+| Clone location | `%IDF_PATH%` |
 | Commit | `735507283d5b2f9fb363a1901172dbd9e847945d` (`git describe` = v5.5.4) |
 | `idf.py --version` | ESP-IDF v5.5.4 |
 | Target | esp32 (`idf.py set-target esp32`) |

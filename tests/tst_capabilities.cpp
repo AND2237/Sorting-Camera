@@ -4,7 +4,7 @@
 #include <QSysInfo>
 #include <QtTest>
 
-// Master Prompt §28 / gap G-1: the app must determine the machine's
+// Hardware capability detection: the app must determine the machine's
 // capabilities at startup and answer each bullet. This suite pins that the
 // probe answers all of them, that every answer is an observation rather than a
 // plausible-looking guess, and that the flags shown to QML agree with the list.

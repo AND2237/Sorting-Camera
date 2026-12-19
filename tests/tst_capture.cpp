@@ -393,7 +393,7 @@ void TestCapture::unreadFramesAreCountedAsOverwritten()
 
     // A frame nobody has read when the next one arrives is a frame the user
     // never saw. Latest-frame-wins is the correct policy for a live view, but
-    // the replacement still has to be counted - AGENTS.md is explicit that
+    // the replacement still has to be counted - the project requirements specify that
     // every drop is counted and never hidden.
     bus.setFrame(img, raw, 1042);
     QCOMPARE(bus.overwrittenCount(), 1);
@@ -479,7 +479,7 @@ void TestCapture::bitrateAndFrameAgeReportLiveValues()
 }
 
 // The stub above proves the parser and the writers agree. It cannot prove
-// that the camera's own bytes survive, which is the rule AGENTS.md states
+// that the camera's own bytes survive, which is the project requirement states
 // outright: a snapshot and a recording hold the exact JPEG that arrived, and
 // are never decode-then-re-encode. This runs the same writers against the real
 // device on the stream port, which is deliberately unauthenticated, so the

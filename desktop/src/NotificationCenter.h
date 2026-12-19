@@ -7,7 +7,7 @@
 
 #include "Diagnostics.h"
 
-// Master Prompt 26, "error / status notifications". The conditions worth
+// Centralizes error and status notifications. The conditions worth
 // telling someone about are already detected - the session state machine names
 // eight states, the recorder reports failures, the control channel reports its
 // own errors - but they were each shown in a different corner of the window, and

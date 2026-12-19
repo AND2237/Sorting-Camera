@@ -3,7 +3,7 @@
 
 Runs the whole matrix against ONE flashed bench firmware and writes a summary,
 so it can be started by hand while the PC is joined to the camera's Wi-Fi (no
-internet, no coding agent, no serial monitor needed):
+internet or serial monitor needed):
 
     python benchmarks/phase2_link.py --label baseline --expect baseline   # firmware NBB
     python benchmarks/phase2_link.py --label block    --expect new        # firmware NB

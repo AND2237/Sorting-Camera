@@ -94,7 +94,7 @@ Latest-complete-frame-wins end to end: if decode/render falls behind, older fram
 
 ### Loss counters (normative definitions)
 
-Everything that loses a frame or spends its budget is counted, never merely logged (AGENTS.md):
+Every frame loss or exhausted budget is counted and exposed through diagnostics:
 
 | Field | Counts | Note |
 |---|---|---|

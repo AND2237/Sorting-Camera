@@ -9,7 +9,7 @@
 
 class QTimer;
 
-// Master Prompt 38. Structured logs, five levels, per-subsystem categories,
+// Structured logs use five levels and per-subsystem categories,
 // and - the part that actually bites at 20 fps - rate-limited and statistical
 // reporting instead of a line per frame.
 //

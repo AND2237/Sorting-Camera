@@ -41,7 +41,7 @@ class TestSessionState : public QObject
     Q_OBJECT
 
 private slots:
-    void stateNamesMatchMasterPrompt();
+    void stateNamesMatchContract();
     void idleIsDisconnected();
     void scanningIsDiscovering();
     void connectingBeatsAuthenticated();
@@ -65,7 +65,7 @@ private slots:
 
 void TestSessionState::stateNamesMatchMasterPrompt()
 {
-    // The eight tokens are named in Master Prompt 24; they are the UI contract.
+    // The eight session-state tokens are part of the UI contract.
     const char *expected[] = {"discovering", "connecting", "authenticated", "streaming",
                               "degraded",    "reconnecting", "disconnected", "error"};
     for (int i = 0; i < 8; i++) {

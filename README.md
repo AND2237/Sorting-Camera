@@ -11,26 +11,28 @@ Priority order for every trade-off, everywhere: **image quality > sustained FPS
 
 ## Status
 
-Phase 7 (premium UI) completion. The Phase-6 audit is being worked through stage
-by stage — what is fixed, what is build-verified only, what is deferred and who
-owns it lives in [`docs/audits/PHASE7_REMEDIATION.md`](docs/audits/PHASE7_REMEDIATION.md).
-The audit itself ([`GEMINI_PHASE6_AUDIT_2026-09-29.md`](docs/audits/GEMINI_PHASE6_AUDIT_2026-09-29.md))
-is frozen and never modified.
+The repository contains the ESP32-CAM firmware and Windows Qt desktop
+application, together with build scripts, automated tests, engineering
+decisions, and reproducible benchmark results.
 
-The Phase-7 acceptance gate (audit §19) has been run and stands at **9 of 10**:
-item 4 — camera recovery preserves the operating point — needs the camera, so
-**Phase 7 is not called done yet**. Open for the same reason: the ≥1 h soak
-(D1), the rest of Phase 8, and the firmware findings that stay `fixed` until
-they have been proved on hardware.
+The current firmware and desktop Release build have been validated on the target
+development hardware. The Qt executable requires the Qt and MinGW runtime
+libraries when run outside a development environment; a separate deployment
+bundle is required for standalone use.
 
-## Prerequisites (verified 2026-09-23 on this machine)
+Hardware measurements and operating-point results are documented in
+[`docs/benchmark-results.md`](docs/benchmark-results.md), and test coverage and
+execution instructions are documented in
+[`docs/testing.md`](docs/testing.md).
+
+## Prerequisites and validated toolchain
 
 | Tool | Version | Path |
 |---|---|---|
-| Qt | 6.11.2 `mingw_64` | `C:\Qt\6.11.2\mingw_64` |
-| CMake | 3.30.5 | `C:\Qt\Tools\CMake_64\bin` |
-| Ninja | 1.12.1 | `C:\Qt\Tools\Ninja` |
-| MinGW | 13.1.0 | `C:\Qt\Tools\mingw1310_64\bin` |
+| Qt | 6.11.2 `mingw_64` | `%QT_ROOT%` |
+| CMake | 3.30.5 | `%CMAKE_ROOT%` |
+| Ninja | 1.12.1 | `%NINJA_ROOT%` |
+| MinGW | 13.1.0 | `%MINGW_ROOT%` |
 | ESP-IDF | v5.5.4 | `%USERPROFILE%\esp\esp-idf` (`scripts/install-idf.ps1`) |
 | Python | 3.x | for ESP-IDF and the tools under `tools/` |
 
@@ -42,7 +44,7 @@ matching MinGW 13.1.
 ```powershell
 .\scripts\env.ps1
 cmake -S desktop -B desktop\build -G Ninja -DCMAKE_BUILD_TYPE=Release `
-  -DCMAKE_PREFIX_PATH=C:\Qt\6.11.2\mingw_64
+  -DCMAKE_PREFIX_PATH=%QT_ROOT%
 cmake --build desktop\build
 ctest --test-dir desktop\build --output-on-failure
 ```
@@ -136,7 +138,6 @@ benchmarks/  benchmark harnesses and raw JSON results
 | [`docs/licensing.md`](docs/licensing.md) | dependency and licence report |
 | [`docs/security.md`](docs/security.md) | threat model and controls |
 | [`docs/decisions/`](docs/decisions) | ADRs 0001–0020 |
-| [`AGENTS.md`](AGENTS.md) | the rules this codebase is built under |
 
 ## Licence
 

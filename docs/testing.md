@@ -75,7 +75,7 @@ stays hermetic:
 | `SCAM_TEST_HOST` (+ optional `SCAM_STREAM_PORT`, default 81) | `tst_capture` | byte-for-byte preservation of the bytes the client's own receive path delivered — no packet capture is involved, so the reference is what the parser handed the app, not a tap on the wire (DD-10) |
 
 `liveCameraBytesAreStoredVerbatim` exists because the stub in `tst_capture`
-cannot prove the rule AGENTS.md states outright — a snapshot and a recording
+cannot prove the project's byte-preservation requirement — a snapshot and a recording
 hold the exact JPEG that arrived and are never decode-then-re-encode. Against
 the real camera it asserts that every received frame is a complete JPEG
 (SOI…EOI), that the snapshot file is byte-identical to the frame the bus held,
@@ -84,7 +84,7 @@ file on disk is the original, not a re-encode), and that every frame in a
 recording is byte-identical to one the camera sent. The stream port is
 deliberately unauthenticated, so this check needs no credentials and no GUI.
 
-## Mandatory test cases (Master Prompt §33)
+## Mandatory test cases
 
 - Protocol parsing: valid, truncated, bad magic, wrong version, oversized length, CRC mismatch → frame counted as corrupt, never displayed.
 - Reassembly: interleaved frames, fragment gaps (UDP), seq wraparound.

@@ -1,6 +1,6 @@
 # Local CI for this repository.
 #
-# AGENTS.md keeps CI local: no hosted runner, no .github. One script that does
+# CI runs locally with one script that does
 # what a fresh clone is documented to do, so "it builds and passes on my machine"
 # is a command rather than a claim.
 #

@@ -6,7 +6,7 @@
 
 class FrameBus;
 
-// Master Prompt 22. Saves the exact JPEG bytes received from the camera: no
+// Saves the exact JPEG bytes received from the camera: no
 // decode, no re-encode, no resize, no quality change. The file on disk is the
 // network payload.
 //
